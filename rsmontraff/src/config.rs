@@ -16,7 +16,7 @@ Options:
 
 Environment Variables:
   MONITOR_INTERFACE   Target network interface to hook (default: \"bond0\")
-  MONITOR_SUBNETS     Comma-separated IPv4/IPv6 subnets to track (default: \"172.16.0.0/16,192.168.1.0/24\")
+  MONITOR_SUBNETS     Comma-separated IPv4/IPv6 subnets to track (default: \"10.0.0.0/8,192.168.0.0/16\")
   EXCLUDE_SUBNETS     Comma-separated peer subnets that are not counted (default: none)
   MAX_IPS             Maximum number of IPs tracked at the same time (default: 65536)
   EXPORTER_BIND_ADDR  Prometheus HTTP listener binding address (default: \"0.0.0.0\")
@@ -63,7 +63,7 @@ impl Config {
         let port = port
             .parse()
             .with_context(|| format!("EXPORTER_PORT must be a port number, got {port:?}"))?;
-        let monitored = parse_subnets(&get("MONITOR_SUBNETS", "172.16.0.0/16,192.168.1.0/24")?)
+        let monitored = parse_subnets(&get("MONITOR_SUBNETS", "10.0.0.0/8,192.168.0.0/16")?)
             .context("MONITOR_SUBNETS")?;
         if monitored.is_empty() {
             bail!("MONITOR_SUBNETS is empty");
