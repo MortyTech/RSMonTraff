@@ -1,0 +1,22 @@
+[package]
+name = "rsmontraff"
+description = "Per-IP traffic usage exporter for Prometheus, built on eBPF"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+aya = "0.16.0"
+flate2 = "1.2.0"
+http-body-util = "0.1.5"
+hyper = { version = "1.13.1", features = ["http1", "server"] }
+hyper-util = { version = "0.1.22", features = ["tokio"] }
+libc = "0.2.192"
+rsmontraff-common = { path = "../rsmontraff-common", features = ["user"] }
+tokio = { version = "1.55.1", features = ["macros", "net", "rt", "signal", "time"] }
+
+[build-dependencies]
+anyhow = "1.0.105"
+aya-build = "0.2.1"

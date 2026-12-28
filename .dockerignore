@@ -1,0 +1,6 @@
+.git
+target
+tests
+README.md
+docker-compose.yml
+Dockerfile

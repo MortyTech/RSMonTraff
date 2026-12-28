@@ -1,0 +1,17 @@
+[package]
+name = "rsmontraff-ebpf"
+description = "TC programs that count bytes per user IP"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+aya-ebpf = "0.3.0"
+rsmontraff-common = { path = "../rsmontraff-common" }
+
+[[bin]]
+name = "rsmontraff-ebpf"
+path = "src/main.rs"
+test = false
+bench = false
